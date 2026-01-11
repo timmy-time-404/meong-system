@@ -1,0 +1,11 @@
+{
+  "tasks": {
+    "start": "deno run --allow-net --allow-env --env-file=.env index.tsx"
+  },
+  "imports": {
+    "hono": "npm:hono@^3.11.0",
+    "hono/cors": "npm:hono@^3.11.0/cors",
+    "hono/logger": "npm:hono@^3.11.0/logger",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@^2.39.0"
+  }
+}

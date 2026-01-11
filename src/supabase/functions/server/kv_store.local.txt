@@ -1,0 +1,36 @@
+// Simple in-memory KV store for local testing
+const store = new Map<string, any>();
+
+export const set = async (key: string, value: any): Promise<void> => {
+  store.set(key, value);
+};
+
+export const get = async (key: string): Promise<any> => {
+  return store.has(key) ? store.get(key) : null;
+};
+
+export const del = async (key: string): Promise<void> => {
+  store.delete(key);
+};
+
+export const mset = async (keys: string[], values: any[]): Promise<void> => {
+  keys.forEach((k, i) => store.set(k, values[i]));
+};
+
+export const mget = async (keys: string[]): Promise<any[]> => {
+  return keys.map(k => store.get(k) ?? null);
+};
+
+export const mdel = async (keys: string[]): Promise<void> => {
+  keys.forEach(k => store.delete(k));
+};
+
+export const getByPrefix = async (prefix: string): Promise<any[]> => {
+  const results: any[] = [];
+  for (const [k, v] of store.entries()) {
+    if (k.startsWith(prefix)) results.push(v);
+  }
+  return results;
+};
+
+export default { set, get, del, mset, mget, mdel, getByPrefix };

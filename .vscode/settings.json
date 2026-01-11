@@ -1,0 +1,8 @@
+{
+  "deno.enable": true,
+  "deno.enablePaths": [
+    "./src/supabase/functions/server/index.tsx"
+  ],
+  "deno.unstable": true,
+  "deno.lint": true
+}
